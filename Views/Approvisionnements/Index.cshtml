@@ -1,0 +1,33 @@
+<h2>Approvisionnements</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Référence</th>
+            <th>Fournisseur</th>
+            <th>Date</th>
+            <th>Montant Total</th>
+            <th>Statut</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var appro in Model)
+        {
+            <tr>
+                <td>@appro.Reference</td>
+                <td>@appro.FournisseurNom</td>
+                <td>@appro.Date.ToString("dd/MM/yyyy")</td>
+                <td>@appro.MontantTotal.ToString("C")</td>
+                <td>@appro.Statut</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@appro.Id" class="btn btn-info btn-sm">Détails</a>
+                    @if (appro.Statut != "Reçu")
+                    {
+                        <a asp-action="MarquerCommeRecu" asp-route-id="@appro.Id" class="btn btn-success btn-sm">Marquer comme Reçu</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+<a asp-action="Create" class="btn btn-primary">Créer un nouvel approvisionnement</a>
